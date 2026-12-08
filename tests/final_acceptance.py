@@ -1,6 +1,8 @@
 import argparse, os, re, sqlite3, sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]; SERVER=ROOT/'server'; DB=SERVER/'ward_monitor.db'; FRONT=ROOT/'frontend'
+ROOT=Path(__file__).resolve().parents[1]; SERVER=ROOT/'server'; FRONT=ROOT/'frontend'
+sys.path.insert(0,str(SERVER))
+from config import DB_PATH as DB
 
 def check(cond,msg):
     if not cond: raise AssertionError(msg)

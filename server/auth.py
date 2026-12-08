@@ -27,6 +27,8 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 
+import config  # noqa: F401 -- loads .env before the settings below are read
+
 SECRET_KEY = os.getenv("VITALX_SECRET_KEY")
 if not SECRET_KEY:
     if os.getenv("VITALX_ENV", "development").lower() in {"production", "prod"}:

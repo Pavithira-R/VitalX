@@ -7,8 +7,7 @@ VX-BULK-* identifiers and are only created when absent.
 from datetime import datetime, timedelta, timezone
 import sqlite3, uuid, os
 
-BASE = os.path.dirname(__file__)
-DB = os.path.join(BASE, "ward_monitor.db")
+from config import DB_PATH as DB
 WARDS = [
     ("medical-ward-01", "Medical Ward 01"), ("medical-ward-02", "Medical Ward 02"),
     ("surgical-ward-01", "Surgical Ward 01"), ("surgical-ward-02", "Surgical Ward 02"),

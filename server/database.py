@@ -16,7 +16,7 @@ from enterprise_catalog import POSITIONS, DEPARTMENTS, ROLE_PERMISSIONS, positio
 from datetime import datetime, timezone, timedelta
 from contextlib import contextmanager
 
-DB_PATH = os.getenv("VITALX_DB_PATH", "/tmp/ward_monitor.db")
+from config import DB_PATH
 
 db_dir = os.path.dirname(DB_PATH)
 if db_dir:
