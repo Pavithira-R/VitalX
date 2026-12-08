@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statutory Returns &amp; Registers — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="admin.html" class="back-link">&larr; Admin</a>
+    <h1>Statutory Returns &amp; Registers</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="detail-main" style="max-width:1100px;">
+    <!-- Selector Bar -->
+    <section class="alerts-section">
+      <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+        <div>
+          <label class="login-label">Year</label>
+          <select class="login-input" id="reportYear" style="padding:6px 12px; width:120px;">
+            <option value="2026" selected>2026</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
+        <div>
+          <label class="login-label">Quarter</label>
+          <select class="login-input" id="reportQuarter" style="padding:6px 12px; width:140px;">
+            <option value="1" selected>Q1 (Jan - Mar)</option>
+            <option value="2">Q2 (Apr - Jun)</option>
+            <option value="3">Q3 (Jul - Sep)</option>
+            <option value="4">Q4 (Oct - Dec)</option>
+          </select>
+        </div>
+        <div>
+          <label class="login-label">&nbsp;</label>
+          <button class="bed-btn bed-btn-primary" onclick="loadSelectedReports()" style="height:36px;">Generate Returns</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMMR Return Section -->
+    <section class="history-section">
+      <h2 style="display:flex; justify-content:space-between; align-items:center;">
+        <span>Indoor Morbidity &amp; Mortality Return (IMMR — Ch.10 §10.2–10.4)</span>
+        <button id="exportImmrBtn" class="bed-btn" style="font-size:0.8rem;">Export IMMR CSV</button>
+      </h2>
+      <div class="summary-grid" id="immrSummaryGrid"></div>
+      <table class="history-table" style="margin-top:16px;">
+        <thead>
+          <tr>
+            <th>ICD-10 Code / Group</th>
+            <th>Discharges</th>
+            <th>Deaths</th>
+            <th>Total Cases</th>
+          </tr>
+        </thead>
+        <tbody id="immrBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Inpatient Disease Register -->
+    <section class="history-section">
+      <h2>Inpatient Disease Register (Ch.10 §10.1)</h2>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>ICD Code</th>
+            <th>BHT / MRN</th>
+            <th>Patient Name</th>
+            <th>Age / Sex</th>
+            <th>Diagnosis</th>
+            <th>Admitted</th>
+            <th>Discharged</th>
+            <th>Outcome</th>
+          </tr>
+        </thead>
+        <tbody id="diseaseRegisterBody"></tbody>
+      </table>
+    </section>
+
+    <!-- OPD Outdoor Return -->
+    <section class="history-section">
+      <h2>OPD Quarterly Outdoor Return (Ch.10 §10.6)</h2>
+      <div class="summary-grid" id="opdQuarterlyGrid"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

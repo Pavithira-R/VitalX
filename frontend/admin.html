@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-link">&larr; Ward</a>
+    <h1>Admin Console</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <section>
+      <h2>Ward Summary</h2>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+
+    <section>
+      <h2>Quality &amp; Oversight</h2>
+      <div class="summary-grid" id="qualityGrid"></div>
+    </section>
+
+    <section>
+      <h2>Outcomes &amp; Analytics</h2>
+      <div class="summary-grid" id="analyticsGrid"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Restock Requests</h2>
+      <div id="restockList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Credential / License Expiry</h2>
+      <div id="credentialsList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Low Stock &amp; Expiring Inventory</h2>
+      <div id="lowStockList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Staff Duty Roster</h2>
+      <form id="shiftForm" class="admin-form" style="margin-bottom:16px;">
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Staff Member</label>
+            <select class="login-input" id="shiftUser"></select>
+          </div>
+          <div>
+            <label class="login-label">Date</label>
+            <input class="login-input" type="date" id="shiftDate" required />
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Shift</label>
+            <select class="login-input" id="shiftType">
+              <option value="morning">Morning</option>
+              <option value="evening">Evening</option>
+              <option value="night">Night</option>
+            </select>
+          </div>
+          <div></div>
+        </div>
+        <button type="submit" class="login-button admin-submit">Assign Shift</button>
+      </form>
+      <table class="history-table">
+        <thead>
+          <tr><th>Date</th><th>Shift</th><th>Staff</th><th>Role</th><th></th></tr>
+        </thead>
+        <tbody id="shiftsBody"></tbody>
+      </table>
+    </section>
+
+    <section class="history-section">
+      <h2 style="display:flex; align-items:center; justify-content:space-between;">
+        Audit Log
+        <button id="exportAuditBtn" class="bed-btn" style="font-weight:400;">Export CSV</button>
+      </h2>
+      <table class="history-table">
+        <thead>
+          <tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr>
+        </thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Create Account</h2>
+      <form id="createUserForm" class="admin-form">
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Full Name</label>
+            <input class="login-input" type="text" id="newFullName" required />
+          </div>
+          <div>
+            <label class="login-label">Username</label>
+            <input class="login-input" type="text" id="newUsername" required />
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Password</label>
+            <input class="login-input" type="password" id="newPassword" required />
+          </div>
+          <div>
+            <label class="login-label">Role</label>
+            <select class="login-input" id="newRole">
+              <option value="nurse">Nurse</option>
+              <option value="doctor">Doctor</option>
+              <option value="pharmacist">Pharmacist</option>
+              <option value="radiology">Radiology</option>
+              <option value="pathology">Pathology</option>
+              <option value="mlt">MLT (Lab Technician)</option>
+              <option value="blood_bank">Blood Bank</option>
+              <option value="ot">Operating Theatre</option>
+              <option value="icu">ICU</option>
+              <option value="allied_service">Allied Services</option>
+              <option value="biomedical_engineer">Biomedical Engineer</option>
+              <option value="biomedical_technician">Biomedical Technician</option>
+              <option value="health_informatics">Health Informatics</option>
+              <option value="records_officer">Medical Records</option>
+              <option value="quality_officer">Quality Management</option>
+              <option value="privacy_officer">Data Protection / Privacy</option>
+              <option value="finance_officer">Finance</option>
+              <option value="storekeeper">Stores &amp; Procurement</option>
+              <option value="reception">Reception / Registration</option>
+              <option value="dispatcher">Ambulance Dispatcher</option>
+              <option value="ambulance_crew">Ambulance Crew</option>
+              <option value="receiving_nurse">Receiving Nurse</option>
+              <option value="housekeeping">Housekeeping / Support Services</option>
+              <option value="hospital_admin">Hospital Director</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div><label class="login-label">Employee Number</label><input class="login-input" id="newEmployeeNumber" placeholder="e.g. GH-EMP-1042" /></div>
+          <div><label class="login-label">Position Title</label><input class="login-input" id="newPositionTitle" list="positionCatalogue" placeholder="e.g. Nursing Officer" /><datalist id="positionCatalogue"></datalist></div>
+        </div>
+        <div class="admin-form-row">
+          <div><label class="login-label">Department</label><input class="login-input" id="newDepartment" placeholder="e.g. Surgical Ward" /></div>
+          <div><label class="login-label">Unit / Ward</label><input class="login-input" id="newUnit" placeholder="e.g. Ward 07" /></div>
+        </div>
+        <div class="admin-form-row">
+          <div><label class="login-label">Professional Registration</label><input class="login-input" id="newRegistration" placeholder="SLMC / professional registration" /></div>
+          <div><label class="login-label">Qualification</label><input class="login-input" id="newQualification" placeholder="MBBS / BSc / Diploma / etc." /></div>
+        </div>
+        <div class="admin-form-row">
+          <div><label class="login-label">Phone</label><input class="login-input" id="newPhone" /></div><div></div>
+        </div>
+
+        <div class="admin-form-row" id="specialtyRow">
+          <div>
+            <label class="login-label">Specialty (doctors only)</label>
+            <select class="login-input" id="newSpecialty">
+              <option value="general_medicine">General Medicine</option>
+              <option value="cardiology">Cardiology</option>
+              <option value="neurology">Neurology</option>
+              <option value="nephrology">Nephrology</option>
+              <option value="general_surgery">General Surgery</option>
+              <option value="orthopedics">Orthopedics</option>
+              <option value="pulmonology">Pulmonology</option>
+              <option value="gastroenterology">Gastroenterology</option>
+              <option value="obstetrics_gynaecology">Obstetrics &amp; Gynaecology</option>
+              <option value="paediatrics">Paediatrics</option>
+              <option value="psychiatry">Psychiatry</option>
+              <option value="oncology">Oncology</option>
+              <option value="dermatology">Dermatology</option>
+              <option value="ent">ENT</option>
+              <option value="ophthalmology">Ophthalmology</option>
+              <option value="anaesthesiology">Anaesthesiology</option>
+              <option value="emergency_medicine">Emergency Medicine</option>
+              <option value="infectious_diseases">Infectious Diseases</option>
+            </select>
+          </div>
+          <div>
+            <label class="login-label">License Expiry (doctors only)</label>
+            <input class="login-input" type="date" id="newLicenseExpiry" />
+          </div>
+        </div>
+        <div id="positionAccessPreview" class="access-preview hidden">
+          <strong>Position access profile</strong>
+          <div id="positionAccessRole"></div>
+          <div id="positionAccessTools"></div>
+          <div id="positionAccessFeatures"></div>
+        </div>
+        <div id="createUserError" class="login-error hidden"></div>
+        <div id="createUserSuccess" class="login-success hidden"></div>
+        <button type="submit" class="login-button admin-submit">Create Account</button>
+      </form>
+    </section>
+
+    <section class="history-section">
+      <h2>All Accounts</h2>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Specialty</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </section>
+
+
+    <section class="alerts-section">
+      <h2>Hospital People &amp; Role Control</h2>
+      <p style="color:var(--text-muted);">Hospital Director controls staff identity, position, department, account status and access. Clinical privilege is separate from the job title.</p>
+      <div class="summary-grid" id="roleSummaryGrid"></div>
+      <div style="overflow:auto;">
+        <table class="history-table">
+          <thead><tr><th>Person</th><th>Position</th><th>Department / Unit</th><th>Security Role</th><th>Tools</th><th>Features</th><th>Employee No.</th><th>Status</th><th>Last Login</th><th>Control</th></tr></thead>
+          <tbody id="staffDirectoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Organization, Positions &amp; Clinical Privileges</h2>
+      <div class="summary-grid" id="enterpriseCatalogGrid"></div>
+      <div id="enterpriseCatalogLists"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Clinical Master Data</h2>
+      <div class="summary-grid" id="masterDataGrid"></div>
+      <div id="masterDataLists"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Biomedical Division</h2>
+      <p style="color:var(--text-muted);">Call Biomedical Engineers/Technicians for equipment faults, calibration, preventive maintenance and device registration.</p>
+      <div style="overflow:auto;"><table class="history-table">
+        <thead><tr><th>Code</th><th>Equipment</th><th>Category</th><th>Manufacturer</th><th>Location</th><th>Status</th><th>Calibration</th><th>Engineer</th></tr></thead>
+        <tbody id="biomedBody"></tbody>
+      </table></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Security &amp; Login History</h2>
+      <div style="overflow:auto;"><table class="history-table">
+        <thead><tr><th>Time</th><th>Username</th><th>Result</th><th>IP</th></tr></thead>
+        <tbody id="loginHistoryBody"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

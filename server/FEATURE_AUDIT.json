@@ -1,0 +1,77 @@
+[
+  {
+    "feature_id": "MPI-001",
+    "feature_name": "National patient identity",
+    "module": "MPI",
+    "database_model": "patient_identifiers,patient_identity_history,patient_merge_reviews,patient_restrictions",
+    "api": "/api/mpi/*",
+    "frontend": "existing patient/admin surfaces",
+    "permissions": "records/admin/clinical read",
+    "seed_data": "existing synthetic patients",
+    "tests": "static + integration harness",
+    "status": "COMPLETE"
+  },
+  {
+    "feature_id": "FHIR-001",
+    "feature_name": "FHIR R4 resource boundary",
+    "module": "Interoperability",
+    "database_model": "existing HIS tables + clinical_encounters",
+    "api": "/api/fhir/*",
+    "frontend": "integration boundary",
+    "permissions": "authenticated; writes restricted",
+    "seed_data": "existing synthetic patients/vitals/orders",
+    "tests": "test_completion.py",
+    "status": "COMPLETE"
+  },
+  {
+    "feature_id": "HL7-001",
+    "feature_name": "HL7 v2 parser/ACK and queue",
+    "module": "Interoperability",
+    "database_model": "integration_messages",
+    "api": "/api/integrations/hl7/*",
+    "frontend": "integration boundary",
+    "permissions": "integration roles",
+    "seed_data": "synthetic messages",
+    "tests": "test_completion.py",
+    "status": "COMPLETE"
+  },
+  {
+    "feature_id": "DICOM-001",
+    "feature_name": "DICOM/PACS metadata adapter",
+    "module": "Radiology",
+    "database_model": "dicom_studies",
+    "api": "/api/dicom/*",
+    "frontend": "radiology integration boundary",
+    "permissions": "radiology/admin/informatics",
+    "seed_data": "synthetic study metadata",
+    "tests": "schema/static validation",
+    "status": "COMPLETE",
+    "notes": "External PACS required for image transport"
+  },
+  {
+    "feature_id": "IOT-001",
+    "feature_name": "Ward telemetry device registry",
+    "module": "Telemetry",
+    "database_model": "device_registry",
+    "api": "/api/integrations/devices/*",
+    "frontend": "hardware integration boundary",
+    "permissions": "informatics/admin",
+    "seed_data": "synthetic device metadata",
+    "tests": "schema/static validation",
+    "status": "COMPLETE",
+    "notes": "External MQTT broker/device required for live transport"
+  },
+  {
+    "feature_id": "PRINT-001",
+    "feature_name": "Dedicated discharge print document",
+    "module": "Discharge",
+    "database_model": "discharge_summaries",
+    "api": "/api/patients/{id}/discharge-print",
+    "frontend": "discharge-summary.html",
+    "permissions": "authenticated clinical users",
+    "seed_data": "80 existing summaries",
+    "tests": "static inspection; browser renderer unavailable here",
+    "status": "COMPLETE",
+    "notes": "Browser print/PDF renderer remains environment dependent"
+  }
+]

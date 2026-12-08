@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPD — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .opd-card { background:var(--surface, #fff); border:1px solid var(--border, #ddd); border-radius:14px; padding:20px; margin-bottom:18px; }
+    .opd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+    .opd-wide { grid-column:1/-1; }
+    .opd-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .ref-display { font-family:var(--font-mono); font-size:1.7rem; font-weight:700; letter-spacing:.04em; }
+    .ref-token { border:2px dashed var(--text-muted); padding:20px; border-radius:12px; background:#fff; margin-top:16px; }
+    .search-row { display:flex; gap:10px; flex-wrap:wrap; }
+    .search-row input { flex:1; min-width:260px; }
+    .patient-detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:14px 0; }
+    .data-box { border:1px solid var(--border,#ddd); border-radius:10px; padding:12px; }
+    .data-box .label { font-size:.7rem; text-transform:uppercase; color:var(--text-muted); font-family:var(--font-mono); }
+    .data-box .value { margin-top:4px; font-weight:600; }
+    .history-table { width:100%; }
+    @media print { body * { visibility:hidden; } #printToken, #printToken * { visibility:visible; } #printToken { position:absolute; left:0; top:0; width:100%; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-link">&larr; Ward</a>
+    <h1>Outpatient Department</h1>
+    <div class="topbar-right"><div id="userBadge" class="user-badge"></div><button class="logout-button" onclick="logout()">Sign out</button></div>
+  </header>
+
+  <nav class="tab-bar" id="tabBar"></nav>
+
+  <main class="detail-main" style="max-width:1100px;">
+    <section id="receptionPanel" class="tab-panel active" data-tab-panel="register">
+      <h2>OPD Register — Reception</h2>
+      <div id="opdRegisterArea"></div>
+    </section>
+
+    <section id="doctorPanel" class="tab-panel" data-tab-panel="doctor">
+      <h2>Doctor Dashboard</h2>
+      <div class="opd-card">
+        <div class="search-row">
+          <input id="refSearch" class="login-input" placeholder="Enter OPD reference number (e.g. OPD-2026-0811-00001)" />
+          <button id="refSearchBtn" class="bed-btn bed-btn-primary">Open Patient</button>
+        </div>
+        <div id="opdPatientResult" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <section id="searchPanel" class="tab-panel" data-tab-panel="search">
+      <h2>OPD Records Search</h2>
+      <div class="opd-card">
+        <div class="search-row">
+          <input id="recordSearch" class="login-input" placeholder="Reference number or patient name" />
+          <input id="nicSearch" class="login-input" placeholder="NIC / ID" />
+          <input id="dateSearch" class="login-input" type="date" />
+          <button id="recordSearchBtn" class="bed-btn bed-btn-primary">Search</button>
+        </div>
+        <div id="recordSearchResults" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <section id="registerPanel" class="tab-panel" data-tab-panel="daily">
+      <h2>Daily OPD Register</h2>
+      <div class="summary-grid" id="opdSummaryGrid" style="margin-bottom:20px;"></div>
+      <table class="history-table">
+        <thead><tr><th>Reference</th><th>Patient</th><th>Department</th><th>Complaint</th><th>Status</th><th>Registered</th></tr></thead>
+        <tbody id="opdRegisterBody"></tbody>
+      </table>
+    </section>
+
+    <section id="quarterPanel" class="tab-panel" data-tab-panel="quarterly">
+      <h2>Quarterly OPD Return</h2>
+      <div style="display:flex;gap:10px;margin-bottom:16px;">
+        <select id="quarterYear" class="login-input" style="max-width:120px;"></select>
+        <select id="quarterNum" class="login-input" style="max-width:120px;"><option value="1">Q1</option><option value="2">Q2</option><option value="3">Q3</option><option value="4">Q4</option></select>
+        <button id="loadQuarterBtn" class="bed-btn bed-btn-primary">Load</button>
+      </div>
+      <div class="summary-grid" id="quarterlyReturnGrid"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/opd.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Queue — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-link">&larr; Ward</a>
+    <h1 id="pageTitle">Department Queue</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="detail-main" style="max-width:900px;">
+    <div id="statsStrip" class="summary-grid" style="margin-bottom:20px;"></div>
+    <section class="alerts-section">
+      <h2 id="queueHeading">Pending Orders</h2>
+      <div id="queueList"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/department.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="admin.html" class="back-link">&larr; Admin</a>
+    <h1>Compliance &amp; Quality Assurance</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="detail-main" style="max-width:1000px;">
+    <section class="alerts-section">
+      <h2>Wards</h2>
+      <div id="wardsList" style="margin-bottom:16px;"></div>
+      <div id="createWardArea"></div>
+    </section>
+
+    <section class="history-section">
+      <h2>Quality Indicators (Annexure I format)</h2>
+      <table class="history-table">
+        <thead>
+          <tr><th>Area / Activity</th><th>Indicator</th><th>Standard</th><th>Deficiency Identified</th><th>Action Taken</th></tr>
+        </thead>
+        <tbody id="qualityIndicatorsBody"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>IMMR (Quarterly) &amp; HAI Rate</h2>
+      <div style="display:flex; gap:10px; margin-bottom:16px;">
+        <select id="immrYear" class="login-input" style="max-width:120px;"></select>
+        <select id="immrQuarter" class="login-input" style="max-width:120px;">
+          <option value="1">Q1</option><option value="2">Q2</option><option value="3">Q3</option><option value="4">Q4</option>
+        </select>
+        <button id="loadImmrBtn" class="bed-btn bed-btn-primary">Load IMMR</button>
+      </div>
+      <div class="summary-grid" id="immrGrid" style="margin-bottom:16px;"></div>
+      <div class="summary-grid" id="haiRateGrid"></div>
+    </section>
+
+    <section class="history-section">
+      <h2>Inpatient Disease Register</h2>
+      <table class="history-table">
+        <thead><tr><th>MRN</th><th>Name</th><th>Age</th><th>Sex</th><th>ICD Code</th><th>Diagnosis</th><th>Discharged</th></tr></thead>
+        <tbody id="diseaseRegisterBody"></tbody>
+      </table>
+    </section>
+
+    <section class="alerts-section">
+      <h2>HAI (Hospital-Acquired Infection) Cases</h2>
+      <div id="haiCasesList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Inter-Institutional Referrals</h2>
+      <div id="facilityReferralsList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>ABC Drug Analysis (annual estimation)</h2>
+      <div id="abcAnalysisList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Vaccine Cold-Chain Log</h2>
+      <div id="coldChainList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Ward Conference / Training Log</h2>
+      <div id="trainingCreateArea"></div>
+      <div id="trainingLogList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Supervision Checklist</h2>
+      <table class="history-table">
+        <thead>
+          <tr><th>Item</th><th>Frequency</th><th>Last Completed</th><th></th></tr>
+        </thead>
+        <tbody id="supervisionBody"></tbody>
+      </table>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Essential Drugs Missing from Inventory</h2>
+      <div id="essentialDrugsMissing"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Notifiable Disease Notifications</h2>
+      <div id="notificationsList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Medico-Legal Cases</h2>
+      <div id="medicoLegalList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Adverse Drug Reactions</h2>
+      <div id="adrList"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Pending Drug Condemnations (board approval required)</h2>
+      <div id="condemnationsList"></div>
+    </section>
+
+    <section class="history-section">
+      <h2>Annual Bed Strength &amp; Staff Return</h2>
+      <div id="annualReturnArea"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/compliance.js"></script>
+</body>
+</html>

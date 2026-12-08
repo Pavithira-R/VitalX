@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Detail — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-link">&larr; Ward</a>
+    <h1 id="patientName">Patient</h1>
+    <div class="topbar-right">
+      <span id="connectionStatus" class="status-badge status-connecting">Connecting…</span>
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-button active" data-tab="overview">Overview</button>
+    <button class="tab-button" data-tab="alerts">Alerts</button>
+    <button class="tab-button" data-tab="vitals-history">Vitals History</button>
+    <button class="tab-button" data-tab="reports">Diagnostic Reports</button>
+    <button class="tab-button" data-tab="orders">Lab &amp; Radiology</button>
+    <button class="tab-button" data-tab="medications">Medications</button>
+    <button class="tab-button" data-tab="treatments">Treatment Record</button>
+    <button class="tab-button" data-tab="blood">Blood &amp; Transfusion</button>
+    <button class="tab-button" data-tab="mar">MAR</button>
+    <button class="tab-button" data-tab="notes">Clinical Notes</button>
+    <button class="tab-button" data-tab="wound-care">Wound Care</button>
+    <button class="tab-button" data-tab="fluid-balance">Fluid Balance</button>
+    <button class="tab-button" data-tab="compliance">Compliance</button>
+    <button class="tab-button" data-tab="referrals">Referrals</button>
+    <button class="tab-button" data-tab="adt-history">ADT History</button>
+  </nav>
+
+  <main class="detail-main">
+    <section class="tab-panel active" data-tab-panel="overview">
+      <div id="patientInfoBanner"></div>
+      <div class="summary-grid" id="summaryGrid">
+        <!-- Vitals summary tiles injected by patient.js -->
+      </div>
+      <div id="manualVitalsArea" style="margin-top:20px;"></div>
+      <div id="riskAssessmentArea" style="margin-top:20px;"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="alerts">
+      <h2>Active Alerts</h2>
+      <div id="alertsList" class="alerts-list"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="vitals-history">
+      <h2>Vitals History</h2>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>HR (bpm)</th>
+            <th>SpO2 (%)</th>
+            <th>RR (/min)</th>
+            <th>Temp (°C)</th>
+            <th>Systolic BP</th>
+            <th>NEWS2</th>
+            <th>ML Risk</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="reports" id="reportsSection">
+      <h2>Diagnostic Reports</h2>
+      <div id="reportsUploadArea"></div>
+      <div id="reportsList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="orders">
+      <h2>Lab &amp; Radiology Orders</h2>
+      <div id="ordersCreateArea"></div>
+      <div id="ordersList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="medications">
+      <h2>Medications</h2>
+      <div id="medsCreateArea"></div>
+      <div id="medsList"></div>
+    </section>
+    <section class="tab-panel" data-tab-panel="blood">
+      <h2>Blood &amp; Transfusion</h2>
+      <div id="bloodRequestArea"></div>
+      <div id="bloodHistory"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="treatments">
+      <h2>Treatments Given</h2>
+      <div id="treatmentCreateArea"></div>
+      <div id="treatmentList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="mar">
+      <h2>Medication Administration Record</h2>
+      <div id="marList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="notes">
+      <h2>Clinical Notes</h2>
+      <div id="notesCreateArea"></div>
+      <div id="notesList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="wound-care">
+      <h2>Wound Care</h2>
+      <div id="woundCreateArea"></div>
+      <div id="woundList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="fluid-balance">
+      <h2>Fluid Balance (Intake / Output)</h2>
+      <div id="fluidSummaryArea"></div>
+      <div id="fluidCreateArea"></div>
+      <div id="fluidList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="compliance">
+      <h2>Medico-Legal</h2>
+      <div id="medicoLegalCreateArea"></div>
+      <div id="medicoLegalListPatient"></div>
+      <h2 style="margin-top:32px;">Adverse Drug Reaction Report</h2>
+      <div id="adrCreateArea"></div>
+      <div id="adrListPatient"></div>
+      <h2 style="margin-top:32px;">Hospital-Acquired Infection</h2>
+      <div id="haiCreateArea"></div>
+      <div id="haiListPatient"></div>
+      <h2 style="margin-top:32px;">Inter-Institutional Referral</h2>
+      <div id="facilityReferralCreateArea"></div>
+      <div id="facilityReferralListPatient"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="referrals">
+      <h2>Specialist Referrals</h2>
+      <div id="referralsCreateArea"></div>
+      <div id="referralsList"></div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="adt-history">
+      <h2>Admission / Discharge / Transfer History</h2>
+      <div id="dischargeSummaryArea"></div>
+      <div id="adtHistoryList"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/patient.js"></script>
+</body>
+</html>

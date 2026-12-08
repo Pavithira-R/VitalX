@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Patient Monitor</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .monitor-page{padding:28px;max-width:1500px;margin:auto}.monitor-toolbar{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:18px}.monitor-toolbar input,.monitor-toolbar button{padding:12px;border-radius:10px;border:1px solid #d6dbe5;background:#fff}.monitor-toolbar button{cursor:pointer;font-weight:700}.monitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{background:#fff;border:1px solid #e4e8ef;border-radius:16px;padding:18px}.metric .label{font-size:.78rem;text-transform:uppercase;color:#687385;letter-spacing:.08em}.metric .value{font-size:2rem;font-weight:800;margin-top:8px}.live-dot{color:#20a464}.monitor-card{background:#fff;border:1px solid #e4e8ef;border-radius:16px;padding:18px;margin-top:14px}.monitor-card h2{margin:0 0 12px}.ecg-wrap{height:300px;background:#081019;border-radius:12px;overflow:hidden}.ecg-wrap canvas{width:100%;height:100%}.status-line{display:flex;gap:14px;flex-wrap:wrap;color:#5d6675;font-size:.9rem}.alert-box{padding:12px;border-radius:10px;background:#fff3f3;color:#a32121;margin-top:12px;display:none}.assignment{display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px}.history{max-height:260px;overflow:auto}.history table{width:100%;border-collapse:collapse}.history td,.history th{padding:8px;border-bottom:1px solid #eee;text-align:left;font-size:.85rem}@media(max-width:900px){.monitor-grid{grid-template-columns:1fr 1fr}.monitor-toolbar,.assignment{grid-template-columns:1fr}.ecg-wrap{height:220px}}
+  </style>
+</head>
+<body>
+  <main class="monitor-page">
+    <h1>Live Patient Monitoring</h1>
+    <p style="color:#697586">Ward / ICU bedside monitoring · ESP32 + AD8232 + MAX30102 + MPU6050</p>
+
+    <section class="monitor-card">
+      <h2>Patient / Device Session</h2>
+      <div class="monitor-toolbar">
+        <input id="patientInput" placeholder="Enter admitted patient ID" />
+        <button onclick="loadPatient()">Load Patient</button>
+        <button onclick="startSession()">Start Monitoring</button>
+        <button onclick="useWardDemoPatient()">Use Ward Demo Patient</button>
+      </div>
+      <div class="assignment">
+        <input id="deviceInput" value="ESP32-PM-001" placeholder="Device ID" />
+        <input id="sessionRefInput" placeholder="Monitoring session (auto)" readonly />
+        <button onclick="assignDevice()">Assign Device</button>
+        <button onclick="hardwarePage()">Wiring / Hardware</button>
+      </div>
+      <div id="patientMeta" class="status-line" style="margin-top:12px">No patient loaded.</div>
+      <div id="alertBox" class="alert-box"></div>
+    </section>
+
+    <section class="monitor-grid">
+      <div class="metric"><div class="label">Heart Rate</div><div id="hr" class="value">--</div></div>
+      <div class="metric"><div class="label">SpO₂</div><div id="spo2" class="value">--</div></div>
+      <div class="metric"><div class="label">Movement</div><div id="motion" class="value">--</div></div>
+    </section>
+
+    <section class="monitor-card">
+      <h2>Live ECG <span class="live-dot">● LIVE</span></h2>
+      <div class="ecg-wrap"><canvas id="ecgCanvas"></canvas></div>
+      <div class="status-line" style="margin-top:10px">
+        <span id="deviceStatus">Device: --</span><span id="signalStatus">ECG: --</span><span id="updatedAt">Updated: --</span>
+      </div>
+    </section>
+
+    <section class="monitor-card">
+      <h2>Monitoring History</h2>
+      <div id="history" class="history">Load a patient session to see readings.</div>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+  <script src="js/monitoring.js"></script>
+</body>
+</html>

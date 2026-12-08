@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>VitalX</h1>
+    <div class="topbar-right">
+      <span id="connectionStatus" class="status-badge status-connecting">Connecting…</span>
+      <span id="mlModeStatus" class="status-badge"></span>
+      <button id="myPatientsToggle" class="status-badge hidden" style="cursor:pointer; border:none;">Showing: All Patients</button>
+      <button id="sortModeToggle" class="status-badge hidden" style="cursor:pointer; border:none;">Sort: By Bed</button>
+      <div id="navLinks" style="display:flex; gap:6px;"></div>
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <section id="overdueOrdersBanner" class="alert-banner hidden"></section>
+  <section id="alertBanner" class="alert-banner hidden"></section>
+
+  <main class="ward-grid" id="wardGrid">
+    <!-- Patient cards injected here by ward.js -->
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ward.js"></script>
+</body>
+</html>

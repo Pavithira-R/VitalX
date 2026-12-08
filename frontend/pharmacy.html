@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-link">&larr; Ward</a>
+    <h1>Pharmacy</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="detail-main" style="max-width:1000px;">
+    <section class="alerts-section">
+      <h2>Medication Queue (awaiting dispense)</h2>
+      <div id="medQueueList"></div>
+    </section>
+
+    <section class="history-section">
+      <h2>Ward Inventory</h2>
+      <form id="inventoryForm" class="admin-form" style="margin-bottom:16px;">
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Medicine Name</label>
+            <input class="login-input" type="text" id="invMedicine" required />
+          </div>
+          <div>
+            <label class="login-label">Quantity on Hand</label>
+            <input class="login-input" type="number" id="invQuantity" min="0" required />
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Unit</label>
+            <input class="login-input" type="text" id="invUnit" value="tablets" />
+          </div>
+          <div>
+            <label class="login-label">Reorder Threshold</label>
+            <input class="login-input" type="number" id="invThreshold" value="10" min="0" />
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Reorder Quantity (bin card)</label>
+            <input class="login-input" type="number" id="invReorderQty" min="0" placeholder="Standard quantity to order" />
+          </div>
+          <div></div>
+        </div>
+        <div class="admin-form-row">
+          <div>
+            <label class="login-label">Expiry Date</label>
+            <input class="login-input" type="date" id="invExpiry" />
+          </div>
+          <div>
+            <label class="login-label">Batch / Lot Number</label>
+            <input class="login-input" type="text" id="invBatch" />
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); margin:8px 0 16px;">
+          <input type="checkbox" id="invControlled" /> Controlled / narcotic substance
+        </label>
+        <button type="submit" class="login-button admin-submit">Add / Update Stock</button>
+      </form>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Quantity</th>
+            <th>Unit</th>
+            <th>Reorder Threshold</th>
+            <th>Expiry</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryBody"></tbody>
+      </table>
+    </section>
+
+    <section class="history-section">
+      <h2>Controlled Substance Register</h2>
+      <div id="controlledRegisterList"></div>
+    </section>
+
+    <section class="history-section">
+      <h2>Return / Wastage Log</h2>
+      <table class="history-table">
+        <thead>
+          <tr><th>Time</th><th>Medicine</th><th>Change</th><th>Reason</th><th>By</th></tr>
+        </thead>
+        <tbody id="adjustmentsBody"></tbody>
+      </table>
+    </section>
+
+    <section class="history-section">
+      <h2>Dispensing History</h2>
+      <table class="history-table">
+        <thead>
+          <tr><th>Time</th><th>Patient</th><th>Medicine</th><th>Dosage</th><th>Dispensed By</th></tr>
+        </thead>
+        <tbody id="dispensingHistoryBody"></tbody>
+      </table>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Vaccine Cold-Chain Log</h2>
+      <div id="coldChainCreateArea"></div>
+      <div id="coldChainListArea"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/pharmacy.js"></script>
+</body>
+</html>

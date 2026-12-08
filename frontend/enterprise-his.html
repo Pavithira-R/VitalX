@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalX — Enterprise HIS Architecture</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .enterprise-wrap{padding:28px;max-width:1500px;margin:0 auto}.enterprise-hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:24px}.enterprise-hero h1{margin:0 0 8px}.muted{opacity:.7}.metric-grid{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:12px;margin-bottom:24px}.metric{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.04)}.metric strong{display:block;font-size:28px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.filters input,.filters select{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.12);color:inherit}.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}.module{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;background:rgba(255,255,255,.035)}.module-head{display:flex;justify-content:space-between;gap:12px}.module h3{margin:0 0 6px}.badge{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;border:1px solid rgba(255,255,255,.12)}.badge.partial{background:rgba(255,180,0,.12)}.badge.planned{background:rgba(100,150,255,.12)}.badge.implemented{background:rgba(60,200,120,.12)}.feature-list{margin:14px 0 0;padding-left:18px}.feature-list li{margin:5px 0}.module a{display:inline-block;margin-top:12px}.progress{height:7px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:currentColor}.priority{font-size:11px;opacity:.65;margin-top:4px}
+    @media(max-width:800px){.metric-grid{grid-template-columns:repeat(2,1fr)}.enterprise-wrap{padding:18px}.module-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="enterprise-wrap">
+    <div class="enterprise-hero"><div><div class="muted">VitalX Hospital Information System</div><h1>Enterprise HIS Architecture</h1><div class="muted">Single implementation map for the master feature catalogue. Existing modules are marked partial rather than rebuilt.</div></div><a class="status-badge" href="command-centre.html">Hospital Command Centre</a></div>
+    <div id="metrics" class="metric-grid"></div>
+    <div class="filters"><input id="search" placeholder="Search modules or features…"/><select id="status"><option value="">All statuses</option><option>implemented</option><option>partial</option><option>planned</option></select><select id="tier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option></select></div>
+    <div id="modules" class="module-grid"></div>
+  </div>
+  <script src="js/auth.js"></script><script src="js/enterprise-his.js"></script>
+</body>
+</html>

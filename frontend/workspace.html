@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalX — My Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div><h1>My Workspace</h1><div class="page-subtitle">VitalX role-based tools and features</div></div>
+    <div class="topbar-right"><button class="logout-button" onclick="logout()">Sign out</button></div>
+  </header>
+  <main class="page-shell">
+    <section class="hero-card workspace-hero">
+      <div>
+        <span class="eyebrow">VitalX WORKSPACE</span>
+        <h2 id="workspaceName">Loading…</h2>
+        <p id="workspacePosition"></p>
+      </div>
+      <span id="workspaceRole" class="role-pill"></span>
+    </section>
+    <section class="summary-grid" id="workspaceSummary"></section>
+    <section class="alerts-section">
+      <h2>Assigned tools</h2>
+      <div id="workspaceTools" class="workspace-chip-grid"></div>
+    </section>
+    <section class="alerts-section">
+      <h2>Enabled features</h2>
+      <div id="workspaceFeatures" class="workspace-feature-grid"></div>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+  <script src="js/workspace.js"></script>
+</body>
+</html>
