@@ -1,0 +1,17 @@
+services:
+  vitalx:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    volumes:
+      - vitalx-db:/data
+    environment:
+      VITALX_DB_PATH: /data/ward_monitor.db
+    restart: unless-stopped
+
+volumes:
+  vitalx-db:
