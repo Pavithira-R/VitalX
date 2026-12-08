@@ -38,10 +38,12 @@ from demo_accounts import DEMO_USERS, ensure_demo_wards_and_accounts
 from enterprise_catalog import POSITIONS, position_access_profile
 from enterprise_features import MODULES, catalog_summary
 from completion import router as completion_router, init_completion_schema, seed_feature_audit
+from discharge_guide import router as discharge_guide_router
 from appointments import validate_appointment
 
 app = FastAPI(title="VitalX Hospital Information System", version=os.getenv("VITALX_VERSION", "2.0.0"))
 app.include_router(completion_router)
+app.include_router(discharge_guide_router)
 
 @app.get("/api/enterprise/features")
 def enterprise_features(current_user: dict = Depends(auth.get_current_user)):
