@@ -1051,6 +1051,9 @@ def _run_migrations(conn):
             conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ddl_type_and_default}")
 
     ensure_column("patients", "discharged_at", "TEXT")
+    ensure_column("discharge_summaries", "follow_up_date", "TEXT")
+    ensure_column("discharge_summaries", "follow_up_time", "TEXT")
+    ensure_column("discharge_summaries", "follow_up_clinic", "TEXT")
     ensure_column("patients", "acuity_level", "TEXT NOT NULL DEFAULT 'medium'")
     ensure_column("patients", "isolation_required", "INTEGER NOT NULL DEFAULT 0")
     ensure_column("users", "specialty", "TEXT")
@@ -5023,19 +5026,21 @@ def save_discharge_summary(patient_id, data):
         conn.execute("""INSERT INTO discharge_summaries
           (id,patient_id,discharge_diagnosis,hospital_course,treatments_given,procedures_done,
            investigations,medications_on_discharge,condition_on_discharge,follow_up,warnings,
-           disposition,prepared_by,prepared_at)
-          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           disposition,prepared_by,prepared_at,follow_up_date,follow_up_time,follow_up_clinic)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
           ON CONFLICT(patient_id) DO UPDATE SET
            discharge_diagnosis=excluded.discharge_diagnosis,hospital_course=excluded.hospital_course,
            treatments_given=excluded.treatments_given,procedures_done=excluded.procedures_done,
            investigations=excluded.investigations,medications_on_discharge=excluded.medications_on_discharge,
            condition_on_discharge=excluded.condition_on_discharge,follow_up=excluded.follow_up,
            warnings=excluded.warnings,disposition=excluded.disposition,prepared_by=excluded.prepared_by,
-           prepared_at=excluded.prepared_at""",
+           prepared_at=excluded.prepared_at,follow_up_date=excluded.follow_up_date,
+           follow_up_time=excluded.follow_up_time,follow_up_clinic=excluded.follow_up_clinic""",
           (str(uuid.uuid4()),patient_id,data.get("discharge_diagnosis"),data.get("hospital_course"),
            data.get("treatments_given"),data.get("procedures_done"),data.get("investigations"),
            data.get("medications_on_discharge"),data.get("condition_on_discharge"),data.get("follow_up"),
-           data.get("warnings"),data.get("disposition"),data.get("prepared_by"),data.get("prepared_at") or _now_iso()))
+           data.get("warnings"),data.get("disposition"),data.get("prepared_by"),data.get("prepared_at") or _now_iso(),
+           data.get("follow_up_date"),data.get("follow_up_time"),data.get("follow_up_clinic")))
 
 def get_discharge_summary(patient_id):
     with get_db() as conn:

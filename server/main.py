@@ -38,6 +38,7 @@ from demo_accounts import DEMO_USERS, ensure_demo_wards_and_accounts
 from enterprise_catalog import POSITIONS, position_access_profile
 from enterprise_features import MODULES, catalog_summary
 from completion import router as completion_router, init_completion_schema, seed_feature_audit
+from appointments import validate_appointment
 
 app = FastAPI(title="VitalX Hospital Information System", version=os.getenv("VITALX_VERSION", "2.0.0"))
 app.include_router(completion_router)
@@ -3377,6 +3378,9 @@ class EnterpriseDischargePayload(BaseModel):
     follow_up: Optional[str] = None
     warnings: Optional[str] = None
     disposition: str = "home"
+    follow_up_date: Optional[str] = None    # YYYY-MM-DD
+    follow_up_time: Optional[str] = None    # HH:MM, 24-hour
+    follow_up_clinic: Optional[str] = None
 
 @app.get("/api/admin/staff-directory")
 def admin_staff_directory(current_user: dict = Depends(auth.require_role("hospital_admin"))):
@@ -3481,6 +3485,7 @@ def create_patient_treatment(patient_id: str, payload: TreatmentPayload,
 def save_enterprise_discharge(patient_id: str, payload: EnterpriseDischargePayload,
                               current_user: dict = Depends(auth.require_role("doctor"))):
     if not db.get_patient(patient_id): raise HTTPException(404,"Patient not found")
+    validate_appointment(payload.follow_up_date, payload.follow_up_time)
     data=payload.model_dump()
     data["prepared_by"]=current_user["full_name"]
     db.save_discharge_summary(patient_id,data)

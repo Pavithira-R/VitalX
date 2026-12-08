@@ -708,17 +708,27 @@ async function renderEnterpriseDischarge(patient) {
     <textarea id="dsMeds" class="login-input" placeholder="Medicines on discharge">${existing.medications_on_discharge||""}</textarea>
     <textarea id="dsCond" class="login-input" placeholder="Condition on discharge">${existing.condition_on_discharge||""}</textarea>
     <textarea id="dsFollow" class="login-input" placeholder="Follow-up clinic / date / instructions">${existing.follow_up||""}</textarea>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;">
+      <label>Follow-up clinic<input id="dsClinic" class="login-input" maxlength="80"></label>
+      <label>Appointment date<input id="dsDate" type="date" class="login-input"></label>
+      <label>Appointment time<input id="dsTime" type="time" class="login-input"></label>
+    </div>
     <textarea id="dsWarn" class="login-input" placeholder="Warnings and return instructions">${existing.warnings||""}</textarea>
     <button id="dsSave">Save &amp; Prepare Print Summary</button>
     <button id="dsPrint" class="bed-btn">Open Printable Summary</button>
   </div>`;
+  dsClinic.value=existing.follow_up_clinic||"";
+  dsDate.value=existing.follow_up_date||"";
+  dsTime.value=existing.follow_up_time||"";
   document.getElementById("dsSave").onclick=async()=>{
     const p={discharge_diagnosis:dsDx.value,hospital_course:dsCourse.value,treatments_given:dsTreat.value,
       procedures_done:dsProc.value,investigations:dsInv.value,medications_on_discharge:dsMeds.value,
-      condition_on_discharge:dsCond.value,follow_up:dsFollow.value,warnings:dsWarn.value,disposition:patient.discharge_disposition||"home"};
+      condition_on_discharge:dsCond.value,follow_up:dsFollow.value,warnings:dsWarn.value,disposition:patient.discharge_disposition||"home",
+      follow_up_clinic:dsClinic.value.trim(),follow_up_date:dsDate.value,follow_up_time:dsTime.value};
     const r=await authFetch(apiUrl(`/api/patients/${PATIENT_ID}/enterprise-discharge-summary`),{
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
     if(r.ok) alert("Discharge summary saved.");
+    else alert("Discharge summary was not saved. Check the appointment date and time.");
   };
   document.getElementById("dsPrint").onclick=()=>window.open(`discharge-summary.html?patientId=${encodeURIComponent(PATIENT_ID)}`,"_blank");
 }
