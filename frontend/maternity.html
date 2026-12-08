@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birth Register — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-link">&larr; Ward</a>
+    <h1>Birth Register</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="detail-main" style="max-width:1000px;">
+    <section>
+      <h2>Monthly Maternity Return</h2>
+      <div class="summary-grid" id="maternityReturnGrid"></div>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Log a Delivery</h2>
+      <div id="birthCreateArea"></div>
+    </section>
+
+    <section class="history-section">
+      <h2>Birth Register</h2>
+      <table class="history-table">
+        <thead>
+          <tr><th>Date</th><th>Mother</th><th>Bed</th><th>Type</th><th>Outcome</th><th>Weight (g)</th><th>Gestation</th><th>Attended By</th></tr>
+        </thead>
+        <tbody id="birthRegisterBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/maternity.js"></script>
+</body>
+</html>

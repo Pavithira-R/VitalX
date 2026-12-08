@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Tasks — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-link">&larr; Ward</a>
+    <h1>My Tasks</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="detail-main" style="max-width:900px;">
+    <section class="alerts-section" id="pendingOrdersSection">
+      <h2>My Pending Orders</h2>
+      <div id="pendingOrdersList"></div>
+    </section>
+
+    <section class="history-section" id="myPatientsSection">
+      <h2>My Patients</h2>
+      <div id="myPatientsList"></div>
+    </section>
+
+    <section class="alerts-section" id="vitalsDueSection">
+      <h2>Patients Due for Vitals Check</h2>
+      <div id="vitalsDueList"></div>
+    </section>
+
+    <section class="history-section" id="medsDueSection">
+      <h2>Medications Due</h2>
+      <div id="medsDueList"></div>
+    </section>
+
+    <section class="alerts-section hidden" id="bhtRenewalSection">
+      <h2>BHT Renewal Due (&gt;3 months admitted)</h2>
+      <div id="bhtRenewalList"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>

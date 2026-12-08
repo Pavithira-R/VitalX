@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Patient Admission — VitalX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="beds.html" class="back-link">&larr; Beds</a>
+    <h1>New Patient Admission</h1>
+    <div class="topbar-right">
+      <div id="userBadge" class="user-badge"></div>
+      <button class="logout-button" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-button active" data-tab="demographics">Demographics</button>
+    <button class="tab-button" data-tab="emergency-contact">Emergency Contact</button>
+    <button class="tab-button" data-tab="admission-details">Admission Details</button>
+    <button class="tab-button" data-tab="medical-history">Medical History</button>
+    <button class="tab-button hidden" data-tab="maternity" id="maternityTabBtn">Maternity</button>
+    <button class="tab-button" data-tab="consent">Consent</button>
+  </nav>
+
+  <main class="detail-main" style="max-width:900px;">
+    <div id="formError" class="login-error hidden" style="margin-bottom:16px;"></div>
+
+    <form id="admissionForm">
+      <!-- ============ DEMOGRAPHICS ============ -->
+      <section class="tab-panel active admission-section" data-tab-panel="demographics">
+        <h2>Patient Demographics</h2>
+        <div class="admin-form">
+          <div class="admit-grid-3">
+            <div><label class="login-label">First Name *</label><input type="text" id="firstName" class="login-input" required /></div>
+            <div><label class="login-label">Middle Name</label><input type="text" id="middleName" class="login-input" /></div>
+            <div><label class="login-label">Last Name *</label><input type="text" id="lastName" class="login-input" required /></div>
+          </div>
+          <div class="admit-grid-2">
+            <div><label class="login-label">Preferred Name</label><input type="text" id="preferredName" class="login-input" /></div>
+            <div><label class="login-label">NIC (National Identity Card) *</label><input type="text" id="nic" class="login-input" placeholder="e.g. 199012345678 or 901234567V" required /></div>
+          </div>
+          <div class="admit-grid-3">
+            <div><label class="login-label">Date of Birth *</label><input type="date" id="dob" class="login-input" required /></div>
+            <div><label class="login-label">Legal Sex *</label>
+              <select id="legalSex" class="login-input" required>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div><label class="login-label">Gender Identity</label>
+              <select id="genderIdentity" class="login-input">
+                <option value="">Same as legal sex</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other / prefer to self-describe</option>
+              </select>
+            </div>
+          </div>
+          <div class="admit-grid-2">
+            <div><label class="login-label">Blood Group</label>
+              <select id="bloodGroup" class="login-input">
+                <option value="">Unknown</option>
+                <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div><label class="login-label">Preferred Language</label><input type="text" id="preferredLanguage" class="login-input" placeholder="e.g. Sinhala, Tamil, English" /></div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); margin-top:8px;">
+            <input type="checkbox" id="interpreterNeeded" /> Interpreter needed
+          </label>
+          <div class="admit-grid-3" style="margin-top:12px;">
+            <div><label class="login-label">Phone Number</label><input type="tel" id="phone" class="login-input" /></div>
+            <div><label class="login-label">Email</label><input type="email" id="email" class="login-input" /></div>
+            <div><label class="login-label">Marital Status</label>
+              <select id="maritalStatus" class="login-input">
+                <option value="">Select</option>
+                <option value="single">Single</option>
+                <option value="married">Married</option>
+                <option value="divorced">Divorced</option>
+                <option value="widowed">Widowed</option>
+              </select>
+            </div>
+          </div>
+          <label class="login-label" style="margin-top:12px;">Home Address</label>
+          <textarea id="address" class="login-input" style="min-height:50px;"></textarea>
+          <div class="admit-grid-2" style="margin-top:12px;">
+            <div><label class="login-label">Employment Status</label>
+              <select id="employmentStatus" class="login-input">
+                <option value="">Select</option>
+                <option value="employed">Employed</option>
+                <option value="unemployed">Unemployed</option>
+                <option value="retired">Retired</option>
+                <option value="student">Student</option>
+              </select>
+            </div>
+            <div><label class="login-label">Employer Name &amp; Phone</label><input type="text" id="employerInfo" class="login-input" placeholder="Employer name, phone" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EMERGENCY CONTACT ============ -->
+      <section class="tab-panel admission-section" data-tab-panel="emergency-contact">
+        <h2>Emergency Contact</h2>
+        <div class="admin-form">
+          <div class="admit-grid-2">
+            <div><label class="login-label">Contact Full Name *</label><input type="text" id="ecName" class="login-input" required /></div>
+            <div><label class="login-label">Relationship to Patient *</label>
+              <select id="ecRelationship" class="login-input" required>
+                <option value="">Select</option>
+                <option>Spouse</option><option>Parent</option><option>Child</option>
+                <option>Sibling</option><option>Legal Guardian</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="admit-grid-3">
+            <div><label class="login-label">Primary Phone *</label><input type="tel" id="ecPhonePrimary" class="login-input" required /></div>
+            <div><label class="login-label">Secondary Phone</label><input type="tel" id="ecPhoneSecondary" class="login-input" /></div>
+            <div><label class="login-label">Work Phone</label><input type="tel" id="ecPhoneWork" class="login-input" /></div>
+          </div>
+          <label class="login-label">Address (if different from patient)</label>
+          <textarea id="ecAddress" class="login-input" style="min-height:50px;"></textarea>
+        </div>
+      </section>
+
+      <!-- ============ ADMISSION DETAILS ============ -->
+      <section class="tab-panel admission-section" data-tab-panel="admission-details">
+        <h2>Admission &amp; Clinical Context</h2>
+        <div class="admin-form">
+          <div class="admit-grid-2">
+            <div><label class="login-label">Admission Type *</label>
+              <select id="admissionType" class="login-input" required>
+                <option value="emergency">Emergency</option>
+                <option value="elective">Elective / Planned</option>
+                <option value="urgent">Urgent</option>
+                <option value="transfer">Direct Transfer</option>
+                <option value="observation">Observation</option>
+              </select>
+            </div>
+            <div><label class="login-label">Bed Assignment *</label>
+              <select id="bedSelect" class="login-input" required>
+                <option value="">Loading vacant beds…</option>
+              </select>
+            </div>
+          </div>
+          <div class="admit-grid-2">
+            <div><label class="login-label">Attending / Admitting Physician *</label>
+              <select id="attendingPhysician" class="login-input" required>
+                <option value="">Loading doctors…</option>
+              </select>
+            </div>
+            <div><label class="login-label">Referring Physician (if applicable)</label><input type="text" id="referringPhysician" class="login-input" /></div>
+          </div>
+          <label class="login-label" style="margin-top:12px;">Primary Complaint / Reason for Admission *</label>
+          <textarea id="chiefComplaint" class="login-input" style="min-height:60px;" required></textarea>
+          <div class="admit-grid-2" style="margin-top:12px;">
+            <div><label class="login-label">Acuity Level</label>
+              <select id="acuityLevel" class="login-input">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted);">
+                <input type="checkbox" id="isolationRequired" /> Isolation required
+              </label>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); margin-top:12px;">
+            <input type="checkbox" id="simulateVitals" checked /> Simulate a live vitals feed for this bed (demo)
+          </label>
+        </div>
+      </section>
+
+      <!-- ============ MEDICAL HISTORY ============ -->
+      <section class="tab-panel admission-section" data-tab-panel="medical-history">
+        <h2>Medical History Snapshot</h2>
+        <div class="admin-form">
+          <label class="login-label">Known Allergies</label>
+          <textarea id="allergies" class="login-input" style="min-height:50px;" placeholder="e.g. Penicillin (rash, moderate severity), Latex (contact dermatitis) -- leave blank if none known"></textarea>
+
+          <label class="login-label" style="margin-top:12px;">Current Medications</label>
+          <textarea id="currentMedications" class="login-input" style="min-height:50px;" placeholder="Ongoing prescriptions, dosages, OTC supplements"></textarea>
+
+          <label class="login-label" style="margin-top:12px;">Pre-existing Conditions</label>
+          <textarea id="preExistingConditions" class="login-input" style="min-height:50px;" placeholder="e.g. Type 2 Diabetes, Hypertension, Asthma"></textarea>
+
+          <label class="login-label" style="margin-top:12px;">Past Surgeries &amp; Hospitalizations</label>
+          <textarea id="pastSurgeries" class="login-input" style="min-height:50px;"></textarea>
+
+          <label class="login-label" style="margin-top:12px;">Advance Directives</label>
+          <select id="advanceDirective" class="login-input">
+            <option value="none">None on file</option>
+            <option value="dnr">DNR (Do Not Resuscitate)</option>
+            <option value="dpoa">DPOA (Durable Power of Attorney)</option>
+            <option value="both">Both DNR and DPOA</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- ============ MATERNITY (shown only for maternity wards) ============ -->
+      <section class="tab-panel admission-section" data-tab-panel="maternity">
+        <h2>Maternity Details</h2>
+        <div class="admin-form">
+          <div class="admit-grid-3">
+            <div><label class="login-label">Gravida</label><input type="number" id="gravida" class="login-input" min="0" /></div>
+            <div><label class="login-label">Para</label><input type="number" id="para" class="login-input" min="0" /></div>
+            <div><label class="login-label">Gestation (weeks)</label><input type="number" id="gestationWeeks" class="login-input" min="0" max="45" /></div>
+          </div>
+          <label class="login-label" style="margin-top:12px;">Expected Date of Delivery (EDD)</label>
+          <input type="date" id="edd" class="login-input" style="max-width:220px;" />
+        </div>
+      </section>
+
+      <!-- ============ CONSENT ============ -->
+      <section class="tab-panel admission-section" data-tab-panel="consent">
+        <h2>Digital Consent</h2>
+        <div class="admin-form">
+          <div class="consent-text-block">
+            <strong>Consent for Admission and Treatment</strong>
+            <p>I hereby consent to admission and authorize the hospital and its medical staff to perform diagnostic procedures, treatment, and care as deemed necessary by the attending physician.</p>
+            <p>I understand that the practice of medicine is not an exact science and acknowledge that no guarantees have been made regarding the results of treatments or examinations.</p>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.8rem; margin-top:14px;">
+            <input type="checkbox" id="consentToTreat" /> I consent to treatment as described above *
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.8rem; margin-top:8px;">
+            <input type="checkbox" id="privacyAcknowledged" /> Patient/guardian has received and acknowledges the privacy practices notice *
+          </label>
+          <div class="public-care-notice"><strong>Government public hospital service:</strong> normal patient healthcare services are provided without patient billing or payment clearance.</div>
+
+          <div class="admit-grid-2" style="margin-top:16px;">
+            <div><label class="login-label">Signatory Name *</label><input type="text" id="signatoryName" class="login-input" placeholder="Type full legal name to sign" required /></div>
+            <div><label class="login-label">Relationship to Patient *</label>
+              <select id="signatoryRelationship" class="login-input" required>
+                <option value="self">Self</option>
+                <option value="parent">Parent</option>
+                <option value="spouse">Spouse</option>
+                <option value="legal_guardian">Legal Guardian</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <p class="consent-disclaimer">
+            Typing a name above records a timestamped attestation in this system for demonstration purposes.
+            This is not a legally-binding electronic signature system -- a real deployment would need
+            proper e-signature infrastructure and legal review before this screen could replace a
+            paper consent form.
+          </p>
+        </div>
+      </section>
+
+      <div style="display:flex; gap:10px; margin-top:24px; margin-bottom:40px;">
+        <button type="submit" class="login-button" style="max-width:220px;">Save Admission</button>
+        <a href="beds.html" class="bed-btn" style="display:flex; align-items:center; text-decoration:none;">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admit.js"></script>
+</body>
+</html>
