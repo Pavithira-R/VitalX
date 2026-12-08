@@ -79,7 +79,7 @@ def cli():
     args=ap.parse_args()
     random.seed(args.seed)
     import sqlite3
-    db_path=os.path.join(os.path.dirname(__file__),"ward_monitor.db")
+    from config import DB_PATH as db_path
     conn=sqlite3.connect(db_path); conn.row_factory=sqlite3.Row
     q="SELECT id,name,bed_number,age FROM patients WHERE discharged_at IS NULL AND is_real=0"
     params=[]

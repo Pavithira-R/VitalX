@@ -27,6 +27,9 @@ DEMO_ACCOUNTS=[
 def main():
     db.init_db(); db.seed_reference_data(); db.seed_his_master_data(); db.seed_enterprise_catalog()
     init_completion_schema(); seed_feature_audit()
+    # The clinical seeders link records to these wards and staff accounts.
+    from demo_accounts import ensure_demo_wards_and_accounts
+    ensure_demo_wards_and_accounts()
     import seed_demo_data, seed_full_demo_data
     seed_demo_data.main(); seed_full_demo_data.main()
     import expand_final_demo
