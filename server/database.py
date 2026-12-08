@@ -980,6 +980,24 @@ def init_db():
             resolved_at TEXT,
             resolution TEXT
         );
+        CREATE TABLE IF NOT EXISTS patient_guides (
+            id TEXT PRIMARY KEY,
+            patient_id TEXT NOT NULL,
+            language TEXT NOT NULL,          -- 'si', 'ta', 'en'
+            status TEXT NOT NULL,            -- 'draft', 'approved'
+            origin TEXT NOT NULL,            -- 'gemini', 'manual'
+            model TEXT,
+            draft_json TEXT,                 -- model output before staff edits
+            approved_json TEXT,              -- text staff approved
+            source_json TEXT NOT NULL,       -- discharge record fields at review time
+            source_revision TEXT NOT NULL,
+            created_by TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            approved_by_id TEXT,
+            approved_by_name TEXT,
+            approved_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_patient_guides_patient ON patient_guides(patient_id, language, status);
         CREATE TABLE IF NOT EXISTS discharge_summaries (
             id TEXT PRIMARY KEY,
             patient_id TEXT NOT NULL UNIQUE,
