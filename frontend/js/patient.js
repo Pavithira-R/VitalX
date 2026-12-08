@@ -727,7 +727,7 @@ async function renderEnterpriseDischarge(patient) {
       follow_up_clinic:dsClinic.value.trim(),follow_up_date:dsDate.value,follow_up_time:dsTime.value};
     const r=await authFetch(apiUrl(`/api/patients/${PATIENT_ID}/enterprise-discharge-summary`),{
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
-    if(r.ok) alert("Discharge summary saved.");
+    if(r.ok){ alert("Discharge summary saved."); renderDischargeGuide(true); }
     else alert("Discharge summary was not saved. Check the appointment date and time.");
   };
   document.getElementById("dsPrint").onclick=()=>window.open(`discharge-summary.html?patientId=${encodeURIComponent(PATIENT_ID)}`,"_blank");
@@ -814,6 +814,7 @@ async function loadPatient() {
   renderSummary(patient.latestVitals);
   renderDischargeSummary(patient);
   renderEnterpriseDischarge(patient);
+  renderDischargeGuide();
   loadTreatmentRecord();
 }
 

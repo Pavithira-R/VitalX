@@ -1410,3 +1410,21 @@ table{border-collapse:collapse}th{background:#eaf0f3!important;color:#334b58!imp
   .sidebar,.topbar,.no-print,.printbar,nav,.navigation,.sidebar-nav{display:none!important}
   body.has-sidebar{padding-left:0!important}
 }
+
+/* ================= Patient discharge guide review ================= */
+.guide-panel { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 18px; }
+.guide-panel h3, .guide-panel h4 { margin: 0 0 8px; }
+.guide-note { color: var(--text-muted); font-size: 0.85rem; margin: 6px 0; }
+.guide-warn { color: var(--risk-high); font-size: 0.88rem; }
+.guide-ok { color: #17663a; font-weight: 600; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.guide-actions select { width: 160px; }
+.guide-primary { background: #1d5f73; color: #fff; border: 0; border-radius: var(--radius-sm); padding: 10px 18px; font-weight: 600; cursor: pointer; }
+.guide-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.guide-approved { padding-left: 18px; line-height: 2.2; }
+.guide-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 14px; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
+.guide-columns dt { font-size: 0.8rem; color: var(--text-muted); }
+.guide-columns dd { margin: 0 0 8px; white-space: pre-wrap; }
+.guide-columns ol { padding-left: 20px; font-size: 0.9rem; }
+.guide-columns textarea { margin: 4px 0 12px; line-height: 1.6; font-family: "Inter", "Nirmala UI", "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif; }
+.guide-check { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; font-size: 0.9rem; }
