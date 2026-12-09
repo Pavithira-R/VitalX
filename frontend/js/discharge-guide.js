@@ -59,6 +59,7 @@ async function renderDischargeGuide(force = false, notice = "") {
         <button id="guideManual" class="bed-btn">Write manually</button>
       </div>` : `<p class="guide-warn">Save the follow-up instructions first.</p>`}
       <p id="guideStatus" class="guide-warn" role="alert"></p>
+      <p id="guideWait" class="guide-note" role="status" hidden></p>
       <div id="guideReview"></div>
     </div>`;
   area.querySelectorAll("[data-print]").forEach((b) => {
@@ -71,6 +72,7 @@ async function renderDischargeGuide(force = false, notice = "") {
   const generate = document.getElementById("guideGenerate");
   const manual = document.getElementById("guideManual");
   const status = document.getElementById("guideStatus");
+  const wait = document.getElementById("guideWait");
   const review = document.getElementById("guideReview");
   const chosen = () => {
     status.textContent = select.value ? "" : "Choose the guide language first.";
@@ -82,8 +84,21 @@ async function renderDischargeGuide(force = false, notice = "") {
     const language = chosen();
     if (!language) return;
     [select, generate, manual].forEach((el) => { el.disabled = true; });
-    generate.textContent = "Drafting…";
     review.innerHTML = "";
+    const startedAt = Date.now();
+    let lastElapsed = -1;
+    const updateProgress = () => {
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      if (elapsed === lastElapsed) return;
+      lastElapsed = elapsed;
+      generate.textContent = `Drafting… (${elapsed}s)`;
+      if (elapsed >= 20 && wait.hidden) {
+        wait.textContent = "Gemini is busy. You can wait for it to finish.";
+        wait.hidden = false;
+      }
+    };
+    updateProgress();
+    const timer = setInterval(updateProgress, 250);
     try {
       const result = await guideRequest("/draft", { language });
       if (result.source_revision !== guide.source_revision) {
@@ -95,6 +110,9 @@ async function renderDischargeGuide(force = false, notice = "") {
       status.textContent = e.message;
       if (e.status === 503) showGuideReview(guide, language, null);
     } finally {
+      clearInterval(timer);
+      wait.textContent = "";
+      wait.hidden = true;
       [select, generate, manual].forEach((el) => { el.disabled = false; });
       generate.textContent = "Generate patient guide";
     }
