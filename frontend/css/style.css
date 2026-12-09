@@ -990,7 +990,7 @@ select.login-input {
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--glass-border);
-  overflow-x: auto;
+  flex-wrap: wrap;
   position: sticky;
   top: 61px; /* sits directly below the topbar */
   z-index: 9;
@@ -1062,7 +1062,7 @@ select.login-input {
 .adt-event-transfer { background: rgba(13, 132, 168, 0.12); color: var(--vital-spo2); }
 
 @media (max-width: 640px) {
-  .tab-bar { top: 0; }
+  .tab-bar { position: static; }
 }
 
 
